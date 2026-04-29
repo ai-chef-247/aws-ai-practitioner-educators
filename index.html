@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS AI Practitioner — Exam Day Readiness</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{--bg:#05080f;--card:#0d1320;--card2:#151e30;--or:#ff6b2b;--am:#f59e0b;--gr:#22c55e;--rd:#ef4444;--bl:#3b82f6;--pu:#a78bfa;--cy:#22d3ee;--pk:#f472b6;--tx:#f8fafc;--tx2:#cbd5e1;--mu:#64748b;--bd:#1e293b;--bd2:#334155}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+.app{max-width:1100px;margin:0 auto;padding:24px}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:50px 20px 40px;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:4px;background:linear-gradient(90deg,var(--or),var(--am));border-radius:2px}
+.hero .tag{display:inline-block;background:linear-gradient(135deg,var(--or),#e05a1a);color:#fff;padding:6px 18px;border-radius:24px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:38px;font-weight:900;letter-spacing:-1px;margin-bottom:8px;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:16px;color:var(--mu);max-width:600px;margin:0 auto}
+.hero .stats{display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.hero .stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 22px;text-align:center}
+.hero .stat .n{font-size:22px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.hero .stat .l{font-size:11px;color:var(--mu);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+
+/* ── BUTTONS ── */
+.br{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.b{padding:14px 32px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;border:none}
+.b1{background:linear-gradient(135deg,var(--or),#e05a1a);color:#fff;font-size:18px}
+.b1:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,107,43,.35)}
+.b2{background:var(--card);border:2px solid var(--bd);color:var(--tx)}
+.b2:hover{border-color:var(--or)}
+
+/* ── PROGRESS ── */
+.pg{background:var(--card);border-radius:14px;padding:18px 24px;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.pt{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.pf{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--or),var(--am));transition:width .5s}
+.px{font-size:14px;font-family:'JetBrains Mono',monospace;color:var(--mu);white-space:nowrap}
+
+/* ── QUESTION CARD ── */
+.qc{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:36px;margin-bottom:18px}
+.qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--bd)}
+.qn{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--mu)}
+.qt{font-size:12px;padding:4px 14px;border-radius:8px;font-weight:700;letter-spacing:.5px}
+.qt.d1{background:rgba(167,139,250,.15);color:#c4b5fd}
+.qt.d2{background:rgba(59,130,246,.15);color:#93c5fd}
+.qt.d3{background:rgba(245,158,11,.15);color:#fcd34d}
+.qt.d4{background:rgba(34,197,94,.15);color:#86efac}
+.qt.d5{background:rgba(244,114,182,.15);color:#f9a8d4}
+
+/* Scenario */
+.qs{font-size:17px;color:#e2e8f0;line-height:1.9;margin-bottom:18px;padding:20px 24px;background:linear-gradient(135deg,rgba(30,41,59,.7),rgba(15,23,42,.8));border-radius:14px;border-left:5px solid var(--bl);font-weight:400}
+
+/* Question */
+.qx{font-size:20px;font-weight:700;line-height:1.7;margin-bottom:8px}
+.qi{font-size:13px;color:var(--am);font-weight:600;margin-bottom:22px;font-style:italic}
+
+/* Keyword highlights */
+.hl{background:rgba(251,191,36,.15);color:#fde68a;padding:2px 6px;border-radius:4px;font-weight:700;border-bottom:2px solid rgba(251,191,36,.4);animation:hlP .6s ease}
+
+/* Pattern highlight - different from keyword, shown in cyan */
+.pat{background:rgba(34,211,238,.12);color:#67e8f9;padding:2px 6px;border-radius:4px;font-weight:700;border-bottom:2px solid rgba(34,211,238,.4);animation:hlP .6s ease}
+@keyframes hlP{0%{background:rgba(251,191,36,0)}40%{background:rgba(251,191,36,.25)}100%{background:rgba(251,191,36,.15)}}
+
+/* Options */
+.os{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.o{background:transparent;border:2px solid var(--bd);border-radius:14px;padding:18px 22px;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:17px;text-align:left;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:14px;line-height:1.6}
+.o:hover:not(.dis){border-color:var(--bd2);background:var(--card2);transform:translateX(4px)}
+.o.sel{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.08)}
+.o.cor{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.08)}
+.o.inc{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08)}
+.o.dis{cursor:default}
+.ol{flex-shrink:0;width:32px;height:32px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.o.cor .ol{background:var(--gr);color:#fff}
+.o.inc .ol{background:var(--rd);color:#fff}
+.o.sel .ol{background:var(--bl);color:#fff}
+
+/* ── EXPLANATION ── */
+.eb{background:var(--bg);border:2px solid var(--bd);border-radius:16px;padding:24px;margin-top:18px;animation:fi .4s ease}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eb h4{font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eb h4.ct{color:var(--gr)}.eb h4.it{color:var(--rd)}
+.et{font-size:15px;color:var(--tx2);line-height:1.8;margin-bottom:12px}
+
+/* Pattern Box */
+.pb{background:rgba(34,211,238,.06);border:2px solid rgba(34,211,238,.2);border-radius:12px;padding:16px 20px;margin:14px 0}
+.pb h5{font-size:12px;color:var(--cy);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.pb p{font-size:15px;color:#e2e8f0;line-height:1.7;font-weight:500}
+.pb .arrow{color:var(--cy);font-weight:800}
+
+/* Analogy Box */
+.ab{background:rgba(244,114,182,.06);border:2px solid rgba(244,114,182,.2);border-radius:12px;padding:16px 20px;margin:14px 0}
+.ab h5{font-size:12px;color:var(--pk);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.ab p{font-size:15px;color:#e2e8f0;line-height:1.7}
+
+/* Keyword box */
+.kb{background:rgba(245,158,11,.06);border:2px solid rgba(245,158,11,.2);border-radius:12px;padding:16px 20px;margin-top:14px}
+.kb h5{font-size:12px;color:var(--am);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.kt{display:inline-block;background:rgba(245,158,11,.12);color:var(--am);padding:3px 10px;border-radius:5px;font-size:12px;font-weight:700;margin:3px 4px;font-family:'JetBrains Mono',monospace}
+
+/* ── SCORE ── */
+.sc{text-align:center;padding:50px 20px}
+.sr{width:180px;height:180px;margin:0 auto 28px;position:relative}
+.sr svg{transform:rotate(-90deg);width:180px;height:180px}
+.sr .rb{fill:none;stroke:var(--bd);stroke-width:8}.sr .rf{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+.sv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sv .nm{font-size:48px;font-weight:900;line-height:1}.sv .lb{font-size:13px;color:var(--mu);margin-top:4px}
+.sb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.ss{background:var(--card);border-radius:14px;padding:20px}
+.ss .sn{font-size:28px;font-weight:800;font-family:'JetBrains Mono',monospace}
+.ss .sl{font-size:12px;color:var(--mu);margin-top:4px}
+.pi{display:inline-block;padding:10px 28px;border-radius:10px;font-size:16px;font-weight:800;letter-spacing:.5px;margin-bottom:22px}
+.pi.pa{background:rgba(34,197,94,.12);color:var(--gr)}.pi.fa{background:rgba(239,68,68,.12);color:var(--rd)}
+.ri{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:12px;text-align:left;cursor:pointer;transition:all .2s}
+.ri:hover{background:var(--card2)}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.rq{font-size:14px;color:var(--tx2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{font-size:20px;font-weight:800;margin:26px 0 12px}.su{font-size:14px;color:var(--mu);margin-bottom:20px}
+.hidden{display:none!important}
+@media(max-width:700px){.modes{grid-template-columns:1fr}.sb{grid-template-columns:1fr}.hero h1{font-size:26px}.hero .stats{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="hero">
+<div class="tag">🏁 Exam Day Readiness</div>
+<h1>AWS AI Practitioner</h1>
+<p>10 must-know questions covering the patterns that appear most on the real exam</p>
+<div class="stats">
+<div class="stat"><div class="n" style="color:var(--or)">65</div><div class="l">Questions on Exam</div></div>
+<div class="stat"><div class="n" style="color:var(--am)">90</div><div class="l">Minutes</div></div>
+<div class="stat"><div class="n" style="color:var(--gr)">700</div><div class="l">Passing Score /1000</div></div>
+<div class="stat"><div class="n" style="color:var(--bl)">5</div><div class="l">Domains</div></div>
+</div>
+</div>
+
+<div id="s0">
+<div class="br">
+<button class="b b1" onclick="go('practice')">📖 Start Practice — Reveal After Each</button>
+<button class="b b2" onclick="go('exam')">⏱️ Timed Mode — 15 Minutes</button>
+</div>
+</div>
+
+<div id="s1" class="hidden">
+<div class="pg"><span class="px" id="px">1 / 10</span><div class="pt"><div class="pf" id="pf" style="width:10%"></div></div></div>
+<div class="qc"><div class="qh"><span class="qn" id="qn"></span><span class="qt" id="qt"></span></div><div id="qsc"></div><div class="qx" id="qx"></div><div class="qi" id="qi"></div><div class="os" id="os"></div><div class="br" style="justify-content:flex-start"><button class="b b1" id="sb" onclick="su()" disabled>Reveal Answer</button><button class="b b2 hidden" id="nb" onclick="nx()">Next →</button></div><div id="ea"></div></div>
+</div>
+
+<div id="s2" class="hidden">
+<div class="sc"><div class="sr"><svg viewBox="0 0 180 180"><circle class="rb" cx="90" cy="90" r="80"/><circle class="rf" id="rf" cx="90" cy="90" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65"/></svg><div class="sv"><div class="nm" id="sp">0%</div><div class="lb">Score</div></div></div><div class="pi" id="pi"></div><div class="sb"><div class="ss"><div class="sn" id="s_c" style="color:var(--gr)">0</div><div class="sl">Correct</div></div><div class="ss"><div class="sn" id="s_i" style="color:var(--rd)">0</div><div class="sl">Incorrect</div></div><div class="ss"><div class="sn" id="s_t" style="color:var(--am)">--</div><div class="sl">Time</div></div></div><div class="st">Review All Answers</div><div id="rl"></div><div class="br"><button class="b b2" onclick="fr()">📋 Full Review</button><button class="b b1" onclick="rs()">Try Again</button></div></div>
+</div>
+<div id="s3" class="hidden"></div>
+</div>
+
+<script>
+const Q=[
+{id:1,tag:"D2: GenAI",tc:"d2",
+sc:"A financial services company is using Amazon Bedrock to power its internal chatbot. The company wants to improve the chatbot's responses by supplementing it with the company's own private compliance documents that are updated weekly. The team does not want to retrain or modify the model every time documents change.",
+tx:"Which approach should the company use?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Fine-tune the Foundation Model with the compliance documents"},{l:"B",t:"Use Retrieval Augmented Generation (RAG) with Amazon Bedrock Knowledge Bases"},{l:"C",t:"Increase the model's temperature for more comprehensive answers"},{l:"D",t:"Use continued pre-training with the compliance documents"}],
+cor:["B"],
+exp:"When documents change frequently, RAG is the right choice. RAG retrieves relevant information from your data at the time someone asks a question — no retraining needed. Think of it like this: instead of memorizing an entire textbook (fine-tuning), you bring the textbook to the exam and look up answers as needed (RAG).",
+pattern:"When you see <span class='arrow'>→</span> \"frequently changing data\" or \"updated regularly\" or \"no retraining\" <span class='arrow'>→</span> the answer is always <strong>RAG</strong>, never fine-tuning.",
+analogy:"RAG is like a student bringing their notes to an open-book exam. The student (model) didn't memorize everything, but they can quickly look up the right answer when asked. Fine-tuning is like making the student re-study the entire course every time a chapter is updated.",
+kw:["RAG","Knowledge Bases","frequently changing","no retraining","updated weekly"]},
+
+{id:2,tag:"D3: FM Apps",tc:"d3",
+sc:"A travel company wants its AI assistant built on Amazon Bedrock to handle complex customer requests — like searching flight availability through an API, checking hotel inventory in another system, and then completing a booking on behalf of the customer. This requires orchestrating multiple steps and calling external systems.",
+tx:"Which Amazon Bedrock feature should the company use?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Amazon Bedrock Knowledge Bases"},{l:"B",t:"Amazon Bedrock Guardrails"},{l:"C",t:"Amazon Bedrock Agents"},{l:"D",t:"Amazon Bedrock Prompt Management"}],
+cor:["C"],
+exp:"Bedrock Agents can break down a customer request into steps, call external APIs (like flight search or hotel booking systems), and complete multi-step tasks automatically. Knowledge Bases just retrieve information — they can't take actions. Guardrails filter content for safety. Prompt Management stores and versions your prompts.",
+pattern:"When you see <span class='arrow'>→</span> \"multi-step tasks\" or \"invoke APIs\" or \"execute actions\" or \"complete tasks on behalf of\" <span class='arrow'>→</span> the answer is <strong>Agents</strong>. Knowledge Bases only retrieve — they don't act.",
+analogy:"Think of Agents like a travel agent who can make phone calls, check systems, and book things for you. Knowledge Bases are like a library — great for looking things up, but they can't pick up the phone and make a reservation.",
+kw:["Agents","multi-step tasks","invoke APIs","orchestrate","execute actions"]},
+
+{id:3,tag:"D1: AI & ML",tc:"d1",
+sc:"A manufacturing company has trained an ML model to detect defective products on its assembly line. The model classifies each product as 'defective' or 'non-defective.' Out of every 10,000 products, only about 30 are defective. The quality team notices the model reports 99.7% accuracy but is missing nearly all defective products.",
+tx:"Why is accuracy misleading here, and which metric should the team use instead?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Accuracy is fine — the model just needs more training data"},{l:"B",t:"Use RMSE because it measures the average magnitude of errors"},{l:"C",t:"Use F1 Score because it balances precision and recall, which is critical for imbalanced datasets"},{l:"D",t:"Use R-squared because it measures how well the model fits the data"}],
+cor:["C"],
+exp:"When one category is very rare (30 out of 10,000), a model can get 99.7% accuracy by simply predicting 'non-defective' every single time — while catching zero actual defects. F1 Score balances precision (when we flag something, is it really defective?) and recall (of all actual defects, how many did we catch?). RMSE and R-squared are for regression, not classification.",
+pattern:"When you see <span class='arrow'>→</span> \"imbalanced data\" or \"rare class\" or \"accuracy seems high but misses important cases\" <span class='arrow'>→</span> the answer is <strong>F1 Score</strong>. Accuracy is the trap answer.",
+analogy:"Imagine a fire alarm that never goes off. It's 'accurate' 99.9% of the time (no fire, no alarm). But it's useless because the one time there IS a fire, it stays silent. F1 Score measures whether the alarm actually works when it matters.",
+kw:["F1 Score","imbalanced","precision","recall","rare class","accuracy misleading"]},
+
+{id:4,tag:"D3: FM Apps",tc:"d3",
+sc:"A company needs to perform sentiment analysis on thousands of customer service phone calls stored as MP3 files. The company wants to understand whether customers are satisfied, frustrated, or neutral during their interactions.",
+tx:"Which combination of AWS services would you recommend?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Amazon Rekognition and Amazon Transcribe"},{l:"B",t:"Amazon Transcribe and Amazon Comprehend"},{l:"C",t:"Amazon Translate and Amazon Comprehend"},{l:"D",t:"Amazon Polly and Amazon Comprehend"}],
+cor:["B"],
+exp:"This is a two-step process: First, Transcribe converts the audio phone calls into text (speech-to-text). Then, Comprehend analyzes that text for sentiment (positive, negative, neutral, mixed). Rekognition is for images and video, not audio. Translate converts between languages. Polly does the opposite of Transcribe — it converts text INTO speech.",
+pattern:"When you see <span class='arrow'>→</span> \"audio\" + \"sentiment\" <span class='arrow'>→</span> <strong>Transcribe + Comprehend</strong>. Remember the pipeline: Audio → Transcribe (speech→text) → Comprehend (text→sentiment).",
+analogy:"Transcribe is like a court stenographer — they listen and type what they hear. Comprehend is like a therapist reading those transcripts — they figure out the emotions behind the words. You need both: one to convert, one to analyze.",
+kw:["Transcribe","Comprehend","sentiment analysis","audio","speech-to-text"]},
+
+{id:5,tag:"D2: GenAI",tc:"d2",
+sc:"A company wants to improve a Foundation Model's performance on Amazon Bedrock. The architect needs to understand three approaches in order of complexity: one that crafts better instructions without changing the model, one that augments prompts with external data, and one that retrains the model with new labeled data.",
+tx:"Which ordering is CORRECT from LEAST to MOST complex?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Prompt engineering → Fine-tuning → RAG"},{l:"B",t:"RAG → Prompt engineering → Fine-tuning"},{l:"C",t:"Prompt engineering → RAG → Fine-tuning"},{l:"D",t:"Fine-tuning → RAG → Prompt engineering"}],
+cor:["C"],
+exp:"Prompt Engineering is the simplest — you just write better instructions. RAG is next — it requires setting up a knowledge base and vector database, but doesn't change the model. Fine-tuning is the most complex — it retrains the model on new data and changes the model's internal weights. Only fine-tuning changes the model's weights.",
+pattern:"When you see <span class='arrow'>→</span> complexity ordering <span class='arrow'>→</span> <strong>Prompt Eng &lt; RAG &lt; Fine-tuning</strong>. Also remember: Prompt Eng = NO weight change. RAG = NO weight change. Fine-tuning = CHANGES weights.",
+analogy:"Prompt Engineering is like giving a chef clearer instructions ('make it spicy'). RAG is like giving the chef a recipe book to reference while cooking. Fine-tuning is like sending the chef back to culinary school to learn a whole new cuisine.",
+kw:["prompt engineering","RAG","fine-tuning","complexity","weight changes"]},
+
+{id:6,tag:"D5: Security",tc:"d5",
+sc:"A consulting firm is deploying generative AI on Amazon Bedrock with sensitive client data. The security team asks whether customer data — including prompts, model customizations, and responses — could be used by AWS to improve the base Foundation Models or shared with third-party model providers like Anthropic or Meta.",
+tx:"Which statement CORRECTLY describes Amazon Bedrock's data privacy practices?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Customer data is used to improve base FMs but is not shared with providers"},{l:"B",t:"Customer data is not used to improve base FMs but is shared with providers"},{l:"C",t:"Customer data is not used to improve base FMs and is not shared with any providers"},{l:"D",t:"Customer data is used to improve base FMs and is shared with providers"}],
+cor:["C"],
+exp:"Amazon Bedrock provides a clear privacy guarantee: your data is NOT used to improve the base models and is NOT shared with any model providers. Your data stays encrypted in transit and at rest, and customized models stay in the same AWS Region where the API call was processed.",
+pattern:"When you see <span class='arrow'>→</span> \"data privacy\" + \"Bedrock\" <span class='arrow'>→</span> answer is always <strong>NOT used + NOT shared</strong>. Both are NO. Don't fall for partially-true options like 'used but not shared.'",
+analogy:"It's like renting a commercial kitchen. The landlord (AWS) provides the kitchen and ovens (infrastructure), but they never taste your recipes (data) or share them with other chefs (model providers). Your secret sauce stays secret.",
+kw:["not used to improve","not shared","encrypted","data privacy","Bedrock"]},
+
+{id:7,tag:"D4: Responsible AI",tc:"d4",
+sc:"A company has fine-tuned a Foundation Model on Amazon Bedrock using internal documents that contain employee Social Security numbers and salary data. After deployment, the compliance team discovers some model responses inadvertently include fragments of this sensitive personal information.",
+tx:"What is the MOST efficient approach to prevent this without retraining the model?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Delete the model, scrub all PII from training data, and fine-tune from scratch"},{l:"B",t:"Use AWS KMS encryption to protect the sensitive data in responses"},{l:"C",t:"Implement Amazon Bedrock Guardrails to detect and mask PII in model responses"},{l:"D",t:"Switch from Bedrock to SageMaker and rebuild the model"}],
+cor:["C"],
+exp:"Bedrock Guardrails acts like a real-time content filter — it scans every response before it reaches the user and automatically masks or blocks sensitive information like PII. No retraining needed, no downtime. Encryption protects data in storage and during transfer, but it doesn't prevent the model from generating sensitive content in its answers.",
+pattern:"When you see <span class='arrow'>→</span> \"PII in responses\" or \"mask sensitive data\" or \"filter harmful content\" or \"block topics\" <span class='arrow'>→</span> the answer is <strong>Guardrails</strong>. Guardrails works on BOTH inputs AND outputs.",
+analogy:"Guardrails is like a mail room screening system. Every letter (response) gets scanned before delivery. If it contains a Social Security number or sensitive data, the screening system redacts it with a black marker before the letter reaches the recipient. The mail room doesn't rewrite the letter — it just protects what goes out.",
+kw:["Guardrails","PII","mask","sensitive","no retraining","filter"]},
+
+{id:8,tag:"D3: FM Apps",tc:"d3",
+sc:"A law firm is digitizing thousands of contracts and court filings. They need to automatically extract printed text, handwritten notes, tables with contract terms, and key-value pairs from form fields. The documents are in scanned PDF and image format.",
+tx:"Which AWS service is BEST suited for this?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Amazon Rekognition"},{l:"B",t:"Amazon Textract"},{l:"C",t:"Amazon Comprehend"},{l:"D",t:"Amazon Kendra"}],
+cor:["B"],
+exp:"Textract is designed specifically for document processing — it extracts printed text, handwriting, tables, forms (key-value pairs), and layout structure from scanned documents and PDFs. It goes far beyond basic OCR. Rekognition handles images and video (faces, objects, scenes) and can detect text in images but only up to about 100 words — it's meant for signs and license plates, not multi-page documents.",
+pattern:"When you see <span class='arrow'>→</span> \"documents\" or \"PDFs\" or \"tables\" or \"forms\" or \"handwriting\" <span class='arrow'>→</span> <strong>Textract</strong>. When you see \"images\" or \"video\" or \"faces\" or \"objects\" <span class='arrow'>→</span> <strong>Rekognition</strong>.",
+analogy:"Textract is like a highly trained paralegal who can read any document — typed, handwritten, even messy forms — and pull out all the important information. Rekognition is like a security camera analyst who can identify people, objects, and text on signs in photos and video.",
+kw:["Textract","documents","PDFs","handwriting","tables","forms","Rekognition"]},
+
+{id:9,tag:"D1: AI & ML",tc:"d1",
+sc:"A university research team has trained an ML model to predict student graduation rates. The model achieves 96% accuracy on its training data but only 58% accuracy when tested on new student records it has never seen before. The team needs to diagnose what's going wrong.",
+tx:"What is MOST likely happening with this model?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"Underfitting — the model is too simple to capture patterns in the data"},{l:"B",t:"Overfitting — the model has memorized the training data instead of learning generalizable patterns"},{l:"C",t:"Data drift — the characteristics of the student data have changed over time"},{l:"D",t:"The model needs a higher learning rate to converge"}],
+cor:["B"],
+exp:"When a model performs great on training data (96%) but poorly on new data (58%), it has memorized specific examples rather than learning general patterns. This is overfitting — high variance, low bias. It's like a student who memorized every answer in a practice test but can't answer new questions because they didn't understand the concepts. Underfitting would show poor performance on BOTH training and new data.",
+pattern:"When you see <span class='arrow'>→</span> \"high training accuracy + low test accuracy\" <span class='arrow'>→</span> <strong>Overfitting</strong>. \"Poor on BOTH\" <span class='arrow'>→</span> <strong>Underfitting</strong>. This is the #1 most tested ML pattern.",
+analogy:"Overfitting is like a student who memorized all 50 practice test answers perfectly but fails the real exam because they never understood the underlying concepts. They can recite the practice answers (training data) but can't apply the knowledge to new questions (test data).",
+kw:["overfitting","high training","low test","memorized","generalizable"]},
+
+{id:10,tag:"D5: Security",tc:"d5",
+sc:"A technology company is deploying AI systems on AWS. The security team needs to understand the Shared Responsibility Model — specifically, what AWS secures versus what the customer must secure when using Amazon Bedrock.",
+tx:"Which statement BEST describes this division of responsibility?",
+ins:"Select ONE answer.",m:false,
+ops:[{l:"A",t:"AWS handles all security including data encryption, access management, and application security"},{l:"B",t:"AWS secures the infrastructure that runs Bedrock; the customer secures their data, prompts, outputs, and access controls"},{l:"C",t:"The customer is responsible for the entire security stack including the physical infrastructure"},{l:"D",t:"AWS configures the customer's application security settings automatically"}],
+cor:["B"],
+exp:"AWS secures what's UNDER the hood — the physical data centers, hardware, servers, and networking that run Bedrock (security OF the cloud). You secure what's INSIDE your workspace — your data, who can access it, your prompts, your model outputs, and your encryption settings (security IN the cloud).",
+pattern:"When you see <span class='arrow'>→</span> \"Shared Responsibility\" <span class='arrow'>→</span> AWS = security <strong>OF</strong> the cloud (infrastructure). Customer = security <strong>IN</strong> the cloud (data, access, content).",
+analogy:"It's exactly like renting an apartment. The landlord (AWS) maintains the building structure, locks on the front door, fire alarms, and plumbing. But you (the customer) are responsible for locking your own apartment door, not leaving valuables in the hallway, and deciding who gets a spare key.",
+kw:["Shared Responsibility","security of the cloud","security in the cloud","infrastructure","data","access controls"]}
+];
+
+// ═══ ENGINE ═══
+let S={md:null,qs:[],ci:0,an:{},rv:{},t0:null,el:0};
+function sh(id){['s0','s1','s2','s3'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function sf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function hlText(t,kws){if(!kws||!kws.length)return t;const ph=kws.flatMap(k=>k.split(',').map(s=>s.trim())).filter(s=>s.length>2).sort((a,b)=>b.length-a.length);let r=t;const u=new Set();ph.forEach(p=>{const e=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const rx=new RegExp(`(${e})`,'gi');if(rx.test(r)&&!u.has(p.toLowerCase())){r=r.replace(rx,'<span class="hl">$1</span>');u.add(p.toLowerCase());}});return r;}
+
+function go(mode){S.md=mode;S.qs=sf(Q).slice(0,10);S.ci=0;S.an={};S.rv={};S.t0=Date.now();sh('s1');rq();}
+
+function rq(){const q=S.qs[S.ci],n=S.ci+1,tot=S.qs.length;
+document.getElementById('px').textContent=`${n} / ${tot}`;
+document.getElementById('pf').style.width=`${(n/tot)*100}%`;
+document.getElementById('qn').textContent=`Question ${n}`;
+const tg=document.getElementById('qt');tg.textContent=q.tag;tg.className=`qt ${q.tc}`;
+const ir=S.rv[q.id];
+if(q.sc){document.getElementById('qsc').innerHTML=`<div class="qs">${ir?hlText(q.sc,q.kw):q.sc}</div>`;}else document.getElementById('qsc').innerHTML='';
+document.getElementById('qx').innerHTML=ir?hlText(q.tx,q.kw):q.tx;
+document.getElementById('qi').textContent=q.ins;
+const ol=document.getElementById('os');ol.innerHTML='';const se=S.an[q.id]||[];
+q.ops.forEach(o=>{const b=document.createElement('button');b.className='o';const iS=se.includes(o.l),iC=q.cor.includes(o.l);if(ir){b.classList.add('dis');if(iC)b.classList.add('cor');else if(iS&&!iC)b.classList.add('inc');}else if(iS)b.classList.add('sel');b.innerHTML=`<span class="ol">${o.l}</span><span>${ir?hlText(o.t,q.kw):o.t}</span>`;if(!ir)b.onclick=()=>to(q,o.l);ol.appendChild(b);});
+const sb=document.getElementById('sb'),nb=document.getElementById('nb');
+if(ir){sb.classList.add('hidden');nb.classList.remove('hidden');nb.textContent=n===tot?'See Results →':'Next Question →';}
+else{sb.classList.remove('hidden');nb.classList.add('hidden');sb.disabled=!se.length;sb.textContent=S.md==='exam'?(n===tot?'Finish':'Next →'):'Reveal Answer';}
+const ea=document.getElementById('ea');
+if(ir&&S.md==='practice'){const ok=q.cor.length===se.length&&q.cor.every(c=>se.includes(c));
+ea.innerHTML=`<div class="eb"><h4 class="${ok?'ct':'it'}">${ok?'✅ Correct!':'❌ Incorrect'} — Answer: ${q.cor.join(', ')}</h4><div class="et">${q.exp}</div>${q.pattern?`<div class="pb"><h5>🎯 Exam Pattern</h5><p>${q.pattern}</p></div>`:''} ${q.analogy?`<div class="ab"><h5>🏫 Educator Analogy</h5><p>${q.analogy}</p></div>`:''}<div class="kb"><h5>🔑 Keywords — highlighted above</h5><p>${q.kw.map(k=>`<span class="kt">${k}</span>`).join(' ')}</p></div></div>`;}else ea.innerHTML='';}
+
+function to(q,l){let s=S.an[q.id]||[];if(q.m){const i=s.indexOf(l);if(i>-1)s.splice(i,1);else{if(s.length<q.cor.length)s.push(l);else{s.shift();s.push(l);}}}else s=s[0]===l?[]:[l];S.an[q.id]=s;rq();}
+function su(){const q=S.qs[S.ci];if(S.md==='practice'){S.rv[q.id]=true;rq();}else{if(S.ci<S.qs.length-1){S.ci++;rq();window.scrollTo({top:0,behavior:'smooth'});}else fn();}}
+function nx(){if(S.ci<S.qs.length-1){S.ci++;rq();window.scrollTo({top:0,behavior:'smooth'});}else fn();}
+function fn(){S.el=Math.floor((Date.now()-S.t0)/1000);let c=0;S.qs.forEach(q=>{const a=S.an[q.id]||[];if(q.cor.length===a.length&&q.cor.every(x=>a.includes(x)))c++;});const tot=S.qs.length,pc=Math.round((c/tot)*100),pa=pc>=70;sh('s2');setTimeout(()=>{const r=document.getElementById('rf'),ci=2*Math.PI*80;r.style.stroke=pa?'var(--gr)':'var(--rd)';r.style.strokeDashoffset=ci-(pc/100)*ci;document.getElementById('sp').textContent=pc+'%';document.getElementById('sp').style.color=pa?'var(--gr)':'var(--rd)';},100);document.getElementById('s_c').textContent=c;document.getElementById('s_i').textContent=tot-c;document.getElementById('s_t').textContent=`${Math.floor(S.el/60)}m ${S.el%60}s`;const p=document.getElementById('pi');p.textContent=pa?'🎉 PASS (≥ 70%)':'📚 Keep Studying (< 70%)';p.className=`pi ${pa?'pa':'fa'}`;const rl=document.getElementById('rl');rl.innerHTML='';S.qs.forEach((q,i)=>{const a=S.an[q.id]||[],ok=q.cor.length===a.length&&q.cor.every(x=>a.includes(x));const d=document.createElement('div');d.className='ri';d.onclick=()=>{S.ci=i;S.rv[q.id]=true;S.md='practice';sh('s1');rq();const nb=document.getElementById('nb');nb.textContent='Back to Results';nb.onclick=()=>{sh('s2');nb.onclick=()=>nx();};};d.innerHTML=`<div class="rh"><span style="font-size:18px">${ok?'✅':'❌'}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mu)">Q${i+1}</span><span class="qt ${q.tc}" style="font-size:11px;padding:3px 10px">${q.tag}</span></div><div class="rq">${q.tx}</div>`;rl.appendChild(d);});}
+function fr(){const c=document.getElementById('s3');c.innerHTML=`<div style="margin-bottom:16px"><button class="b b2" onclick="sh('s2')">← Back to Score</button></div><div class="st">Full Review</div>`;S.qs.forEach((q,i)=>{const a=S.an[q.id]||[],ok=q.cor.length===a.length&&q.cor.every(x=>a.includes(x));let oh=q.ops.map(o=>{const iS=a.includes(o.l),iC=q.cor.includes(o.l);let cl='o dis';if(iC)cl+=' cor';else if(iS&&!iC)cl+=' inc';return`<div class="${cl}"><span class="ol">${o.l}</span><span>${hlText(o.t,q.kw)}</span></div>`;}).join('');const scH=q.sc?`<div class="qs">${hlText(q.sc,q.kw)}</div>`:'';c.innerHTML+=`<div class="qc"><div class="qh"><span class="qn">Q${i+1} ${ok?'✅':'❌'}</span><span class="qt ${q.tc}">${q.tag}</span></div>${scH}<div class="qx">${hlText(q.tx,q.kw)}</div><div class="os" style="margin:14px 0">${oh}</div><div class="eb"><h4 class="${ok?'ct':'it'}">Answer: ${q.cor.join(', ')}</h4><div class="et">${q.exp}</div>${q.pattern?`<div class="pb"><h5>🎯 Exam Pattern</h5><p>${q.pattern}</p></div>`:''} ${q.analogy?`<div class="ab"><h5>🏫 Educator Analogy</h5><p>${q.analogy}</p></div>`:''}<div class="kb"><h5>🔑 Keywords — highlighted above</h5><p>${q.kw.map(k=>`<span class="kt">${k}</span>`).join(' ')}</p></div></div></div>`;});c.innerHTML+=`<div class="br"><button class="b b1" onclick="rs()">Try Again</button></div>`;sh('s3');window.scrollTo({top:0,behavior:'smooth'});}
+function rs(){S={md:null,qs:[],ci:0,an:{},rv:{},t0:null,el:0};sh('s0');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
